@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万博体育 · 简明访问指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9e3c0 0%, #f7d9a8 40%, #f2cfa3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem 3rem;
+            line-height: 1.6;
+            color: #2d241c;
+        }
+
+        .container {
+            max-width: 980px;
+            width: 100%;
+        }
+
+        /* 顶部导航 —— 保留轻量感 */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 248, 240, 0.75);
+            backdrop-filter: blur(4px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 48px;
+            box-shadow: 0 4px 16px rgba(150, 90, 40, 0.08);
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+        }
+
+        .nav-brand {
+            font-weight: 600;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            color: #784e2e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #543e2b;
+            padding: 0.2rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #b77b4a;
+            color: #352415;
+        }
+
+        /* 主卡片 */
+        .card-white {
+            background: #fffffffa;
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 2.2rem 2.5rem;
+            box-shadow: 0 12px 32px rgba(160, 100, 45, 0.10), 0 2px 8px rgba(140, 80, 30, 0.06);
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .card-white:hover {
+            box-shadow: 0 16px 40px rgba(150, 90, 40, 0.12);
+        }
+
+        /* hero 区 */
+        .hero {
+            text-align: center;
+            padding: 1rem 0 1.6rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #402e1f;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #6a4f38;
+            background: #f2e6d8;
+            display: inline-block;
+            padding: 0.3rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 1.2rem auto 0;
+            color: #3e2c1e;
+            font-size: 1rem;
+        }
+
+        /* 介绍段落 */
+        .intro-text {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .intro-text a {
+            color: #a2592b;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dotted #ca9a72;
+            transition: border-bottom 0.2s, color 0.2s;
+        }
+
+        .intro-text a:hover {
+            color: #753e1a;
+            border-bottom: 1px solid #753e1a;
+        }
+
+        /* 三个场景模块 (使用 flex 网格) */
+        .scenes-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.8rem 0 1rem;
+        }
+
+        .scene-item {
+            flex: 1 1 200px;
+            background: #fefaf5;
+            border-radius: 28px;
+            padding: 1.5rem 1.2rem 1.5rem;
+            box-shadow: inset 0 0 0 1px #f2e5d6, 0 4px 10px rgba(150, 80, 30, 0.04);
+            transition: all 0.2s;
+        }
+
+        .scene-item:hover {
+            background: #ffffff;
+            box-shadow: 0 8px 18px rgba(140, 75, 25, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .scene-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #553d28;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .scene-item h3::before {
+            content: "•";
+            font-size: 1.6rem;
+            color: #b77d4d;
+            line-height: 1;
+        }
+
+        .scene-item p {
+            font-size: 0.95rem;
+            color: #4a3828;
+        }
+
+        /* 常见说明 / 提示区 */
+        .tips-area {
+            margin: 1.8rem 0 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .tip-block {
+            flex: 1 1 180px;
+            background: #f7efe6;
+            border-radius: 24px;
+            padding: 1.2rem 1.2rem;
+            border-left: 5px solid #cd9f76;
+        }
+
+        .tip-block h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4b3421;
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-block p {
+            font-size: 0.9rem;
+            color: #3d2d1d;
+        }
+
+        .tip-block a {
+            color: #865d39;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #cba07a;
+            font-weight: 500;
+        }
+
+        .tip-block a:hover {
+            color: #4d2f19;
+        }
+
+        /* FAQ 摘要 (精简) */
+        .faq-mini {
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 2px dashed #e4cfba;
+        }
+
+        .faq-mini details {
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .faq-mini summary {
+            font-weight: 600;
+            color: #3d2b1b;
+            cursor: pointer;
+            padding: 0.3rem 0.2rem;
+            border-radius: 12px;
+            transition: background 0.15s;
+        }
+
+        .faq-mini summary:hover {
+            background: #f3e6da;
+        }
+
+        .faq-mini details p {
+            padding: 0.6rem 0.8rem 0.2rem;
+            color: #3f3022;
+        }
+
+        /* 底部 */
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6b5542;
+            margin-top: 2.2rem;
+            opacity: 0.8;
+            border-top: 1px solid #ddc6b0;
+            padding-top: 1.8rem;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 0.8rem 2.5rem;
+            }
+
+            .top-nav {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 0.8rem 1.2rem;
+                border-radius: 32px;
+                gap: 0.3rem;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 1.2rem;
+                flex-wrap: wrap;
+            }
+
+            .card-white {
+                padding: 1.6rem 1.2rem;
+                border-radius: 24px;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .scenes-grid {
+                flex-direction: column;
+            }
+
+            .tips-area {
+                flex-direction: column;
+            }
+
+            .scene-item {
+                flex: 1 1 auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero .sub {
+                font-size: 0.9rem;
+                padding: 0.2rem 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <span class="nav-brand">📋 简明指南</span>
+        <div class="nav-links">
+            <a href="#intro">介绍</a>
+            <a href="#scenes">常见场景</a>
+            <a href="#tips">提醒</a>
+        </div>
+    </nav>
+
+    <!-- Hero + 核心卡片 -->
+    <div class="card-white" id="intro">
+        <div class="hero">
+            <h1>万博体育 · 访问与说明</h1>
+            <span class="sub">轻量导航 · 真实信息</span>
+            <p>这里整理了关于 <a href="https://pages-wanbo.com">万博体育</a> 的基本访问路径、使用场景以及一些实用的提醒。页面内容保持中立、清晰，适合希望快速了解的朋友。</p>
+        </div>
+
+        <!-- 简明介绍 -->
+        <div class="intro-text">
+            <p><strong>关于万博体育</strong> —— 它是一套体育相关内容的站点，提供多样化的体育资讯与资源索引。如果你正在寻找一个可以直接访问的地址，下面提供了指向 <a href="https://pages-wanbo.com">万博体育</a> 的链接。本页面仅作为导航介绍，不承担任何代理或跳转功能，请以实际页面展示为准。</p>
+            <p style="margin-top: 0.6rem;">在日常使用中，建议通过稳定的网络环境直接打开 <a href="https://pages-wanbo.com">万博体育</a>，并留意浏览器地址栏是否为官方域名。如遇到加载问题，可稍后重试或检查网络设置。</p>
+        </div>
+    </div>
+
+    <!-- 三个场景模块 (id=scenes) -->
+    <div class="card-white" id="scenes">
+        <h2 style="font-weight: 600; font-size: 1.3rem; color: #3e2a1b; margin-bottom: 1rem;">🏟️ 三个常见使用场景</h2>
+        <div class="scenes-grid">
+            <div class="scene-item">
+                <h3>快速浏览资讯</h3>
+                <p>直接访问 <a href="https://pages-wanbo.com">万博体育</a> 查看最新内容分类。首页结构清晰，适合初次接触的用户快速浏览板块。</p>
+            </div>
+            <div class="scene-item">
+                <h3>移动端适配</h3>
+                <p>在手机浏览器中打开 <a href="https://pages-wanbo.com">万博体育</a> 同样流畅。页面针对小屏幕做了调整，阅读和点击区域都较为友好。</p>
+            </div>
+            <div class="scene-item">
+                <h3>信息核对</h3>
+                <p>如果需要确认地址是否有效，可以收藏 <a href="https://pages-wanbo.com">万博体育</a> 并定期查看。不建议使用第三方搜索入口，以免误入仿站。</p>
+            </div>
+        </div>
+        <p style="font-size: 0.9rem; color: #6f553d; margin-top: 0.8rem;">以上场景基于常规使用整理，请根据个人实际需求操作。</p>
+    </div>
+
+    <!-- 常见说明 / 提醒卡片 (tips) -->
+    <div class="card-white" id="tips">
+        <h2 style="font-weight: 600; font-size: 1.25rem; color: #3e2a1b; margin-bottom: 0.8rem;">⚠️ 常见提醒</h2>
+        <div class="tips-area">
+            <div class="tip-block">
+                <h4>📌 域名核对</h4>
+                <p>始终确认网址为 <strong>pages-wanbo.com</strong>。部分相似域名可能带来风险，建议手动输入或使用书签。</p>
+            </div>
+            <div class="tip-block">
+                <h4>🛡️ 隐私与安全</h4>
+                <p>在公共设备上访问后记得退出浏览器。不要向任何人透露你的账户信息。<a href="https://pages-wanbo.com">万博体育</a> 不会通过非官方渠道索取密码。</p>
+            </div>
+            <div class="tip-block">
+                <h4>⏳ 加载说明</h4>
+                <p>如果页面加载较慢，可以先刷新一次。部分地区的网络可能需要使用更稳定的连接。保持浏览器更新到最新版本。</p>
+            </div>
+        </div>
+
+        <!-- 小 FAQ 摘要 -->
+        <div class="faq-mini">
+            <h3 style="font-size: 1rem; font-weight: 600; color: #4b3421; margin-bottom: 0.6rem;">❓ 常见问题摘要</h3>
+            <details>
+                <summary>是否必须注册才能浏览？</summary>
+                <p>大部分内容可以直接查看，不需要注册。部分互动功能可能需要账号，具体以页面提示为准。</p>
+            </details>
+            <details>
+                <summary>移动端与桌面端体验有区别吗？</summary>
+                <p>核心内容一致，布局会自适应。桌面端显示更宽，移动端更紧凑，功能均可正常使用。</p>
+            </details>
+            <details>
+                <summary>遇到打不开的情况怎么办？</summary>
+                <p>可以先检查网络，或尝试更换浏览器。如果持续无法访问，可能是临时维护或地区限制，建议过段时间再试。</p>
+            </details>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        <p>本介绍页仅为信息整理，不隶属于任何第三方。请以 <a href="https://pages-wanbo.com">万博体育</a> 实际页面为准。</p>
+        <p style="margin-top: 0.3rem;">内容仅供参考，访问即表示你已阅读并理解上述说明。</p>
+    </div>
+
+</div>
+</body>
+</html>
