@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>leyu · 稳定信息入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f2f6fa;
+            color: #1e2a3a;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            width: 100%;
+        }
+
+        /* 主视觉 */
+        .hero {
+            text-align: center;
+            padding: 4rem 0 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b2d3b;
+            background: linear-gradient(135deg, #0f4a5c 0%, #1d7a8a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #3e5a6b;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .hero .tag {
+            display: inline-block;
+            background: #d4e9ed;
+            color: #0f4a5c;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* 网格卡片 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 3.5rem 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2rem 1.6rem;
+            box-shadow: 0 8px 18px rgba(0, 20, 30, 0.04);
+            border: 1px solid #e7edf2;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 28px rgba(0, 40, 60, 0.08);
+            border-color: #b5d5dd;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: #1d7a8a;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #103340;
+            margin-bottom: 0.6rem;
+        }
+
+        .card p {
+            color: #3d5a6b;
+            font-size: 0.98rem;
+            flex: 1;
+        }
+
+        .card .badge {
+            background: #e6f3f6;
+            color: #0f5e6e;
+            border-radius: 24px;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            align-self: flex-start;
+            margin-top: 1.2rem;
+        }
+
+        /* 自然链接段落 */
+        .link-section {
+            background: #e8f1f5;
+            border-radius: 40px;
+            padding: 2.5rem 2rem;
+            margin: 2.5rem 0 3rem;
+            text-align: center;
+        }
+
+        .link-section p {
+            font-size: 1.1rem;
+            color: #1d3a48;
+            max-width: 720px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .link-section a {
+            color: #0f6a7a;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #a7cdd7;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .link-section a:hover {
+            color: #06323e;
+            border-bottom-color: #1d7a8a;
+        }
+
+        /* 适合人群 + FAQ 混合卡片 */
+        .mixed-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .faq-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem 1.8rem 2rem;
+            border: 1px solid #e0e9ef;
+        }
+
+        .faq-card h4 {
+            color: #0b3342;
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .faq-item summary {
+            font-weight: 500;
+            color: #1b4d5c;
+            cursor: pointer;
+            padding: 0.3rem 0;
+            font-size: 0.98rem;
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .faq-item summary::before {
+            content: "▸";
+            color: #1d7a8a;
+            margin-right: 0.6rem;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+
+        .faq-item[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .faq-item p {
+            color: #3d5b6b;
+            font-size: 0.92rem;
+            padding: 0.6rem 0 0.2rem 1.6rem;
+        }
+
+        .audience-list {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem 1.8rem 2rem;
+            border: 1px solid #e0e9ef;
+        }
+
+        .audience-list h4 {
+            color: #0b3342;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .audience-item {
+            display: flex;
+            gap: 0.7rem;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .audience-item .emoji {
+            font-size: 1.3rem;
+            min-width: 2rem;
+        }
+
+        .audience-item p {
+            color: #2c4d5c;
+            font-size: 0.96rem;
+        }
+
+        /* 提示条 */
+        .tip-note {
+            background: #daeef3;
+            border-radius: 32px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.8rem 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border-left: 4px solid #1d7a8a;
+        }
+
+        .tip-note span {
+            font-size: 1.4rem;
+        }
+
+        .tip-note p {
+            flex: 1;
+            color: #1b4453;
+            font-size: 0.95rem;
+        }
+
+        /* 页脚 */
+        footer {
+            margin-top: auto;
+            background: #e2ecf1;
+            padding: 1.8rem 0;
+            text-align: center;
+            color: #3a5a6a;
+            font-size: 0.9rem;
+            border-top: 1px solid #cfdee6;
+        }
+
+        footer a {
+            color: #1d6a7a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* 响应式 */
+        @media (max-width: 760px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+            }
+
+            .grid-cards {
+                gap: 1.2rem;
+            }
+
+            .mixed-section {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .link-section {
+                padding: 2rem 1.2rem;
+            }
+
+            .link-section p {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 1.2rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .card {
+                padding: 1.5rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- hero -->
+        <div class="hero">
+            <h1>leyu · 信息入口</h1>
+            <p>一个简洁、稳定的页面，帮你快速定位到所需内容。不绕路，不堆砌，保持清晰。</p>
+            <span class="tag">常访 · 轻量 · 可用</span>
+        </div>
+
+        <!-- 用途卡片 -->
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-icon">📇</div>
+                <h3>快捷导航</h3>
+                <p>将常用服务与信息归拢到一处，无需在多个标签页中反复查找。节省时间，也降低遗漏的可能。</p>
+                <span class="badge">日常使用</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔍</div>
+                <h3>结构索引</h3>
+                <p>通过清晰的分类与指引，快速理解当前页面能提供什么。适合初次接触或需要回顾场景的人。</p>
+                <span class="badge">一目了然</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <h3>稳定入口</h3>
+                <p>无论设备或网络环境如何变化，这个页面保持简单加载，核心信息一直在线。</p>
+                <span class="badge">低依赖</span>
+            </div>
+        </div>
+
+        <!-- 自然链接段落 -->
+        <div class="link-section">
+            <p>
+                如果你正在寻找一个干净、直接的起点，不妨将 <a href="https://site-index-leyu.com">leyu</a> 视为日常浏览的固定锚点。
+                它不堆叠无关信息，只呈现你真正需要的模块与路径。
+            </p>
+        </div>
+
+        <!-- 混合：适合人群 + FAQ 摘要 -->
+        <div class="mixed-section">
+            <div class="audience-list">
+                <h4>🌿 适合哪些人</h4>
+                <div class="audience-item">
+                    <span class="emoji">🧑‍💻</span>
+                    <p><strong>常访问者</strong> —— 需要稳定入口，快速到达常用位置，不被多余内容干扰。</p>
+                </div>
+                <div class="audience-item">
+                    <span class="emoji">📱</span>
+                    <p><strong>移动端用户</strong> —— 页面针对小屏优化，卡片清晰，触控友好。</p>
+                </div>
+                <div class="audience-item">
+                    <span class="emoji">🔐</span>
+                    <p><strong>注重简洁的人</strong> —— 不喜欢复杂跳转和广告穿插，偏好克制的信息结构。</p>
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <h4>❓ 常见疑问</h4>
+                <details class="faq-item">
+                    <summary>这个页面会频繁变化吗？</summary>
+                    <p>内容结构保持相对稳定，仅在有需要时做小幅调整，避免让使用者感到困惑。</p>
+                </details>
+                <details class="faq-item">
+                    <summary>我需要记住复杂地址吗？</summary>
+                    <p>只需记住一个简洁的站点名即可，所有主要入口都在页面中清晰列出。</p>
+                </details>
+                <details class="faq-item">
+                    <summary>移动端浏览体验如何？</summary>
+                    <p>卡片采用自适应网格，文字与按钮大小均针对触屏优化，横竖屏均可正常使用。</p>
+                </details>
+            </div>
+        </div>
+
+        <!-- 提示条 -->
+        <div class="tip-note">
+            <span>💡</span>
+            <p>建议将页面添加到浏览器书签或主屏幕，方便随时调用。所有链接均指向明确目标，无隐藏跳转。</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container" style="padding-top: 0; padding-bottom: 0;">
+            <p>基于 <a href="https://site-index-leyu.com">leyu</a> 构建 · 信息卡片式入口 · 温和呈现</p>
+        </div>
+    </footer>
+</body>
+</html>
